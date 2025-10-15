@@ -1,0 +1,357 @@
+@font-face {
+  font-family: "Kallisto";
+  src: url(fonnts.com-Kallisto_Medium.otf);
+}
+
+body {
+  margin: 0;
+  font-family: "Kallisto", sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100vh;
+  background-color: #00ff00;
+}
+
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.leaderboard {
+  display: flex;
+  gap: 8px;
+  width: 100vw;
+  margin-left: 24px;
+  margin-right: 24px;
+  margin-top: 32px;
+}
+
+.country {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.country img {
+  border-radius: 20px;
+  width: 48px;
+  height: 32px;
+  margin-left: 2px;
+}
+
+.country-name {
+  font-family: "Kallisto", sans-serif;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-left: 12px;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+}
+
+/* .country-name:hover {
+  color: #e6e6e6;
+} */
+
+.country-name.disabled {
+  /* color: grey; */
+  cursor: not-allowed;
+}
+
+.vote-form {
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+  margin-block-end: 0;
+}
+
+.country span {
+  font-family: "Kallisto", sans-serif;
+  font-size: 16px;
+  margin-left: 12px;
+}
+
+.points {
+  font-family: "Kallisto", sans-serif;
+  font-size: 16px;
+  margin-right: 12px;
+  min-width: 40px;
+  text-align: right;
+  margin-left: 20px;
+}
+
+.jury {
+  font-family: "Kallisto", sans-serif;
+  font-weight: bolder;
+  font-size: 32px;
+  color: black;
+  width: 100%;
+  margin-top: 32px;
+  margin-left: 24px;
+}
+
+.button {
+  font-family: "Kallisto", sans-serif;
+  background-color: #3ac0b7;
+  color: white;
+  border-radius: 20px;
+  width: 200px;
+  height: 32px;
+  border: #ec2a7e 2px solid;
+  margin: 52px 10px 32px 0px;
+  font-size: 16px;
+  align-self: flex-end;
+}
+
+.new-points {
+  font-family: "Kallisto", sans-serif;
+  font-size: 16px;
+  text-align: right;
+  width: 100%;
+  transition: opacity 0.5s ease-in-out;
+  opacity: 1;
+}
+
+.new-points,
+.points,
+.country img,
+.country-name {
+  position: relative;
+  z-index: 10; /* Ensure these are above the gradients */
+}
+
+/* For the main row styling */
+.country-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* background-color: #4e268b; */
+  flex-shrink: 0;
+  height: 36px;
+  border-radius: 20px;
+  border: #30c0b7 2px solid;
+  background-image: linear-gradient(
+    90deg,
+    rgb(59, 13, 84),
+    rgb(132, 39, 102) 50%,
+    rgb(236, 42, 126) 75%,
+    rgb(251, 129, 133)
+  );
+  position: relative; /* Keep the position relative for proper layering */
+  overflow: hidden; /* Ensure the ::after pseudo-element is clipped to the row */
+  transition: opacity 0.5s ease;
+  z-index: 1; /* Ensure this is properly layered above the pseudo-element */
+  /* box-shadow: 5px 5px rgb(0, 0, 0, 0.25); */
+}
+
+.country-row.moving {
+  opacity: 0.5; /* Optional: make it slightly transparent during the move */
+}
+
+.country-row::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background-image: linear-gradient(
+    90deg,
+    rgb(59, 13, 84),
+    rgb(132, 39, 102) 50%,
+    rgb(236, 42, 126) 75%,
+    rgb(251, 129, 133)
+  );
+  z-index: -1; /* Ensure this is below the content */
+  opacity: 0; /* Initially hidden */
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Pulse animation for twelve points */
+@keyframes twelvePointsPulse {
+  0% {
+    background-color: #30c0b7;
+  }
+  50% {
+    background-color: #3ac0b7;
+  }
+  100% {
+    background-color: #30c0b7;
+  }
+}
+.twelve-points {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #30c0b7;
+  flex-shrink: 0;
+  height: 36px;
+  border-radius: 20px;
+  border: #30c0b7 2px solid;
+  animation: twelvePointsPulse 0.5s ease-in-out infinite;
+  position: relative; /* Make it relative so that we can use an :after pseudo-element */
+  z-index: 1; /* Place it beneath the :after gradient */
+  transition: background-color 0.5s ease-in-out; /* For the background transition */
+  overflow: hidden;
+}
+
+.twelve-points:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background-color: #30c0b7;
+  z-index: -1;
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out; /* Smooth transition on hover */
+}
+
+/* Gradient animation for new points */
+@keyframes gradientLoad {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+.new-points-gradient {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #3b0d54;
+  flex-shrink: 0;
+  height: 36px;
+  border-radius: 20px;
+  border: #30c0b7 2px solid;
+  /* outline-offset: -1px; */
+  /* box-sizing: border-box; */
+  background-image: linear-gradient(
+    90deg,
+    rgb(48, 192, 183, 0),
+    rgba(48, 192, 182, 1)
+  );
+  background-size: 200% 100%;
+  animation: gradientLoad 0.5s ease-in forwards;
+  position: relative; /* Make it relative so that we can use an :after pseudo-element */
+  z-index: 1; /* Place it beneath the :after gradient */
+  transition: background-image 0.5s ease-in-out; /* For the background transition */
+  /* box-shadow: 10px 12px rgb(0, 0, 0, 0.25); */
+}
+
+.new-points-gradient:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background-image: linear-gradient(
+    90deg,
+    rgba(48, 192, 183, 0),
+    rgba(48, 192, 182, 1)
+  );
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out; /* Smooth transition on hover */
+}
+
+.finished-voting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #852367;
+  flex-shrink: 0;
+  height: 36px;
+  border-radius: 20px;
+  border: #30c0b7 2px solid;
+  /* box-shadow: 5px 5px rgb(0, 0, 0, 0.25); */
+  position: relative;
+  transition: background-color 0.5s ease-in-out;
+}
+
+.finished-voting:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background-color: #852367;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out; /* Smoothly fade out */
+}
+
+.country-row,
+.twelve-points {
+  transition: all 0.5s ease-in-out;
+}
+
+/* Resetting back to country-row when clicked */
+.country-row.active,
+.twelve-points.active {
+  background-image: linear-gradient(
+    90deg,
+    rgb(59, 13, 84),
+    rgb(132, 39, 102) 50%,
+    rgb(236, 42, 126) 75%,
+    rgb(251, 129, 133)
+  );
+}
+
+.country-row.active::after,
+.twelve-points.active::after {
+  opacity: 0;
+}
+
+/* The .finished-voting class transitions when it's assigned */
+.new-points-gradient.finished-voting {
+  background-color: #852367; /* The final color of finished voting */
+}
+
+.new-points-hidden {
+  opacity: 0;
+}
+
+.button-shelf {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  margin-top: 100px;
+}
+
+.button-shelf form {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  align-items: center;
+}
+
+.button-shelf .Icons {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  height: 20px;
+  margin-top: 16px;
+}
+
+.button-shelf .Icons img {
+  max-height: 24px;
+  min-width: 24px;
+}
